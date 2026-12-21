@@ -36,6 +36,10 @@ def validate(line: str) -> None:
         raise ValueError("entry must not have leading or trailing space")
     if "five more minutes" not in line:
         raise ValueError("entry must ask for five more minutes")
+    if not line.startswith("Alarm,"):
+        raise ValueError("entry must bargain with the alarm directly")
+    if line.count(".") != 1 or not line.endswith("."):
+        raise ValueError("entry must be exactly one sentence")
     line.encode("utf-8")  # raises if not encodable as UTF-8
 
 
